@@ -41,7 +41,7 @@ public class ShoppingCartService {
         return cart;
         // add additional methods here
     }
-    public ShoppingCart addProducts(int userId, int productId) {
+    public ShoppingCart addProduct(int userId, int productId) {
         CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
 
