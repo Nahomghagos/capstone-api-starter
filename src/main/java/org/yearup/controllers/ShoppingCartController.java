@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
@@ -57,15 +58,34 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
-
-
-
     // add a PUT method to update an existing product in the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+    @PutMapping("/products/{productId}")
+    public ShoppingCart updateProduct(Principal principal, @PathVariable int productId, @RequestBody ShoppingCartItem item) {
+        User user = userService.getByUserName(principal.getName());
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + principal.getName());
+        }
 
+        return shoppingCartService.updateProductQuantity(
+                user.getId(),
+                productId,
+                item.getQuantity());
+    }
 
     // add a DELETE method to clear all products from the current users cart
     // http://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+    @DeleteMapping
+    public ShoppingCart clearCart(Principal principal) {
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + userName);
+        }
+
+        return shoppingCartService.clearCart(user.getId());
+    }
 
 }
