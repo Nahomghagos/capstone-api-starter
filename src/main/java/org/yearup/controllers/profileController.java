@@ -22,6 +22,11 @@ public class profileController {
         this.profileService = profileService;
         this.userService = userService;
     }
+    @GetMapping
+    public Profile getProfile(Principal principal) {
+        User user = userService.getByUserName(principal.getName());
+        return profileService.getById(user.getId());
+    }
 
 }
 
