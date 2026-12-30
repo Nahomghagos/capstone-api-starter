@@ -21,4 +21,19 @@ public class ProfileService
     public Profile getById(int UserId){
         return profileRepository.findByUserId(UserId).orElse(null);
     }
+    public Profile update(int userId, Profile profile)
+    {
+        Profile existing = profileRepository.findByUserId(userId).orElseThrow();
+
+        existing.setFirstName(profile.getFirstName());
+        existing.setLastName(profile.getLastName());
+        existing.setPhone(profile.getPhone());
+        existing.setAddress(profile.getAddress());
+        existing.setCity(profile.getCity());
+        existing.setState(profile.getState());
+        existing.setZip(profile.getZip());
+
+        return profileRepository.save(existing);
+    }
+
 }
