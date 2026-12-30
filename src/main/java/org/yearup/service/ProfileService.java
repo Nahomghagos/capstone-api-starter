@@ -28,6 +28,7 @@ public class ProfileService
         existing.setFirstName(profile.getFirstName());
         existing.setLastName(profile.getLastName());
         existing.setPhone(profile.getPhone());
+        existing.setEmail(profile.getEmail());
         existing.setAddress(profile.getAddress());
         existing.setCity(profile.getCity());
         existing.setState(profile.getState());
