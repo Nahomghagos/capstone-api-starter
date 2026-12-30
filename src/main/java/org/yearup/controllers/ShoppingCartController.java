@@ -2,6 +2,7 @@ package org.yearup.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
@@ -16,6 +17,7 @@ import java.security.Principal;
 // only logged in users should have access to these actions
 @RestController
 @RequestMapping("/cart")
+@PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
@@ -36,6 +38,7 @@ public class ShoppingCartController
         // find database user by username
         User user = userService.getByUserName(userName);
         int userId = user.getId();
+
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + userName);
         }
@@ -64,6 +67,7 @@ public class ShoppingCartController
     @PutMapping("/products/{productId}")
     public ShoppingCart updateProduct(Principal principal, @PathVariable int productId, @RequestBody ShoppingCartItem item) {
         User user = userService.getByUserName(principal.getName());
+
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + principal.getName());
         }
