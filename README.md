@@ -72,11 +72,26 @@ Administrators can manage store categories and products.
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](ScreenRecording2026-12-04025439-ezgif.com-video-to-gif-converter.gif)
+![Main menu](Screenshot2026-12-3032608.png)
 
-![One feature in action](ScreenRecording2026-12-04025509-ezgif.com-video-to-gif-converter.gif)
+![One feature in action](Screenshot 2026-12-31032657.png)
 
 ## A piece of code I am proud of
+CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+
+        if (row == null) {
+            row = new CartItem();
+            row.setUserId(userId);
+            row.setProductId(productId);
+            row.setQuantity(1);
+        }
+        else {
+            row.setQuantity(row.getQuantity() + 1);
+        }
+
+        shoppingCartRepository.save(row);
+        return getByUserId(userId);
 
 <!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
      or three sentences: what it does and why you chose to write it that way. This is what you show on
