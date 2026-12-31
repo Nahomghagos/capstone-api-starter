@@ -74,7 +74,7 @@ Administrators can manage store categories and products.
 
 ![Main menu](Screenshot2026-12-3032608.png)
 
-![One feature in action](Screenshot 2026-12-31032657.png)
+![One feature in action](Screenshot2026-12-31032657.png)
 
 ## A piece of code I am proud of
 CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
