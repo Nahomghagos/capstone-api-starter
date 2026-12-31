@@ -38,11 +38,11 @@ public class ShoppingCartController
         String userName = principal.getName();
         // find database user by username
         User user = userService.getByUserName(userName);
-        int userId = user.getId();
-
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + userName);
         }
+        int userId = user.getId();
+
         // use the shoppingCartService to get all items in the cart and return the cart
         return shoppingCartService.getByUserId(userId);
     }
@@ -69,7 +69,8 @@ public class ShoppingCartController
 
     @PutMapping("/products/{id}")
     public ShoppingCart updateProduct(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem item) {
-        User user = userService.getByUserName(principal.getName());
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
 
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + principal.getName());
