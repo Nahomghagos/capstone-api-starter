@@ -18,6 +18,7 @@ import java.security.Principal;
 @RestController
 @RequestMapping("/cart")
 @PreAuthorize("isAuthenticated()")
+@CrossOrigin
 public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
@@ -49,23 +50,25 @@ public class ShoppingCartController
     // add a POST method to add a product to the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
-    @PostMapping("/products/{productId}")
-    public ResponseEntity<ShoppingCart> addProduct(Principal principal, @PathVariable int productId) {
+
+    @PostMapping("/products/{id}")
+    public ResponseEntity<ShoppingCart> addProduct(Principal principal, @PathVariable int id) {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
 
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user with username " + userName);
         }
-        ShoppingCart cart = shoppingCartService.addProduct(user.getId(), productId);
+        ShoppingCart cart = shoppingCartService.addProduct(user.getId(), id);
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
     // add a PUT method to update an existing product in the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
-    @PutMapping("/products/{productId}")
-    public ShoppingCart updateProduct(Principal principal, @PathVariable int productId, @RequestBody ShoppingCartItem item) {
+
+    @PutMapping("/products/{id}")
+    public ShoppingCart updateProduct(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem item) {
         User user = userService.getByUserName(principal.getName());
 
         if (user == null) {
@@ -74,7 +77,7 @@ public class ShoppingCartController
 
         return shoppingCartService.updateProductQuantity(
                 user.getId(),
-                productId,
+                id,
                 item.getQuantity());
     }
 

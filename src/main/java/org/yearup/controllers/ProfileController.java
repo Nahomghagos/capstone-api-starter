@@ -14,11 +14,12 @@ import java.security.Principal;
 @RestController
 @RequestMapping("/profile")
 @PreAuthorize("isAuthenticated()")
-public class profileController {
+@CrossOrigin
+public class ProfileController {
     private final ProfileService profileService;
     private final UserService userService;
 
-    public profileController(ProfileService profileService, UserService userService) {
+    public ProfileController(ProfileService profileService, UserService userService) {
         this.profileService = profileService;
         this.userService = userService;
     }
