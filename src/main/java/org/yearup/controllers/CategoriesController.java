@@ -64,18 +64,12 @@ public class CategoriesController
     {
         // get a list of product by categoryId
         if (categoryId <= 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "The id must be 1 or more, not " + categoryId
-            );
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The id must be 1 or more, not " + categoryId);
         }
 
         Category category = categoryService.getById(categoryId);
         if (category == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "No category with id " + categoryId
-            );
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + categoryId);
         }
 
         return productService.listByCategoryId(categoryId);
@@ -90,8 +84,7 @@ public class CategoriesController
         // insert the category and return it with status 201 Created
         Category saved = categoryService.create(category);
         if (saved == null) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "A category named " + category.getName() + " already exists ");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A category named " + category.getName() + " already exists ");
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
