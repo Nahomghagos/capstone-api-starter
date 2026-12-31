@@ -26,7 +26,7 @@ public class ProfileService
     {
         Profile existing = profileRepository.findByUserId(userId).orElse(null);
         if (existing == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No profile found for user " + userId);
+            return null;
         }
 
         existing.setFirstName(profile.getFirstName());

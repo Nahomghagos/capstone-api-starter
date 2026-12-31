@@ -42,7 +42,7 @@ public class CategoryService
           Category existingCategory = categoryRepository.findById(categoryId).orElse(null);
 
         if (existingCategory == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found: " + categoryId);
+          return null;
         }
         existingCategory.setName(category.getName());
         existingCategory.setDescription(category.getDescription());

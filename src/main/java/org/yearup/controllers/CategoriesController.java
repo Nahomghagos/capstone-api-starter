@@ -51,7 +51,7 @@ public class CategoriesController
 
         Category category = categoryService.getById(id);
         if (category == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id " + id);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
         return category;
     }
